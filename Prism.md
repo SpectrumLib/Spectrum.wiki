@@ -16,5 +16,3 @@ The pipeline is split up into four stages, 3 for pre-processing and 1 for runtim
 3. `Writer` - Writes the processed data into a standardized binary format for consumption at runtime.
 4. `Loader` (Runtime) - Loads in the binary content data during the Spectrum application runtime, and handles the construction of a runtime type for the application to interface with.
 
-## More Prism Articles
-* [[Packing Policy]]
