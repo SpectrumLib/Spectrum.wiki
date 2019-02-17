@@ -67,7 +67,7 @@ The content item output for release builds. Contains the raw data of multiple co
 
 | Name | Offset | Size | Description |
 |:------------:|:------:|:----:|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Magic Number | 0 | 4 | The ASCII characters `CPAK` to denote the filetype. |
+| Magic Number | 0 | 4 | The ASCII characters `CBIN` to denote the filetype. |
 | Version | 4 | 1 | The file version, currently must be `1`. |
 | Item Count | 5 | 4 | A `uint` value giving the number of items in this bin file (used for validation). |
 | Timestamp | 9 | 4 | A `uint` timestamp that matches the `.cpak` file the bin file was built with (used for validation). |
