@@ -20,7 +20,8 @@ The pipeline is split up into four stages, 3 for pre-processing and 1 for runtim
 
 ## Files
 
-Prism uses five different content file types for building content and interacting with Spectrum. There are:
+Prism uses six different content file types for building content and interacting with Spectrum. There are:
+* `.prism` - The Json file that defines a content project. Contains project parameters, and a list of content items and instructions on how to build them. These are straightforward, and can be maintained by hand.
 * `.pcf` - Intermediate binary format produced by `ContentWriter` types. These are a pure copy of the written binary data without any additional information, and are potentially compressed. Spectrum and Spectrum applications will never interact with these files.
 * `.bcache` - Small cache files that are mapped 1:1 with `.pcf` files, which contain information used to cache content builds and speed up builds by skipping items that do not need to be rebuilt. Spectrum and Spectrum applications will never interact with these files.
 * `.cpak` - These are the core files of distributed content. They contain information about the build, validation data, and mappings for file names to bin files in release builds. One of these files is required to perform any interaction with content files in Spectrum.
