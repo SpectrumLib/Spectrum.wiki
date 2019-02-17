@@ -18,5 +18,14 @@ The pipeline is split up into four stages, 3 for pre-processing and 1 for runtim
 3. `Writer` - Writes the processed data into a standardized binary format for consumption at runtime.
 4. `Loader` (Runtime) - Loads in the binary content data during the Spectrum application runtime, and handles the construction of a runtime type for the application to interface with.
 
+## Files
+
+Prism uses five different content file types for building content and interacting with Spectrum. There are:
+* `.pcf` - Intermediate binary format produced by `ContentWriter` types. These are a pure copy of the written binary data without any additional information, and are potentially compressed. Spectrum and Spectrum applications will never interact with these files.
+* `.bcache` - Small cache files that are mapped 1:1 with `.pcf` files, which contain information used to cache content builds and speed up builds by skipping items that do not need to be rebuilt. Spectrum and Spectrum applications will never interact with these files.
+* `.cpak` - These are the core files of distributed content. They contain information about the build, validation data, and mappings for file names to bin files in release builds. One of these files is required to perform any interaction with content files in Spectrum.
+* `.dci` - Short for "debug content item", these are the actual processed content files for debug builds. Each one contains a single input content file, and the information needed to load it (when used with .cpak files). These are slower and more inefficient to use, but are faster to build than the release content files. It is recommended that these files be used for development, but `.cbin` files be used to distribute the application to users.
+* `.cbin` - These are the content files for release builds. Each file contains potentially hundreds of input content files packed together, and the `.cpak` file contains all of the information needed to find the bin file that a piece of content is packed into, and how to load it. This is the content file type that should be distributed with a release version of an application.
+
 ## Other Links
 * [[Prism File Formats]]
