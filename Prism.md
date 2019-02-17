@@ -2,6 +2,8 @@ Prism is the content pre-processing and packaging tool used with Spectrum.
 
 It is split up into the Prism.Pipeline library, which implements the build pipeline engine and base types for pipeline stages, and the Prism application, which provides a command line and UI interface to manage content projects and build processes.
 
+Content can either be built in Debug mode, which performs no compression or packing of the content items, or in Release mode, which packs the items into bin files, and optionally compresses the content files using LZ4. The Debug mode allows for faster rebuilding of content, but slower loading at runtime and additionally results in very many files required for distribution. Release mode takes longer to build, but results in faster runtime loading and fewer files when distributing the application. These modes are designed to align with the modes of the same name when building the C# source code.
+
 ## Overview
 Its purpose is four-fold:
 * Allows Spectrum applications to be published with minimal files to track and distribute. The goal is to allow a complete and minimal Spectrum application to deploy with only four main things: the application binary, Spectrum runtime file, Spectrum native library file, and a data folder with minimally two files contained within it.
@@ -16,3 +18,5 @@ The pipeline is split up into four stages, 3 for pre-processing and 1 for runtim
 3. `Writer` - Writes the processed data into a standardized binary format for consumption at runtime.
 4. `Loader` (Runtime) - Loads in the binary content data during the Spectrum application runtime, and handles the construction of a runtime type for the application to interface with.
 
+## Other Links
+* [[Prism File Formats]]
