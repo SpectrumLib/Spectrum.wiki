@@ -14,7 +14,7 @@ Used to cache build information to allow items to be skipped to speed up builds.
 |:------------:|:------:|:----:|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Magic Number | 0 | 3 | The ASCII characters `PBC` to denote the file type. |
 | Version | 3 | 1 | The file version, currently must be `1`. |
-| NC Size | 4 | 4 | A `uint` of the size of the uncompressed binary data, in bytes. |
+| UC Size | 4 | 4 | A `uint` of the size of the uncompressed binary data, in bytes. |
 | IName | 8 | a | A length-prefixed string giving the name of the item's `ContentImporter` type. |
 | PName | a+8 | b | A length-prefixed string giving the name of the item's `ContentProcessor` type. |
 | PArgs | a+b+8 | c | A length-prefixed string of the format `param1=value1;param2=value2;...` giving the arguments passed to the processor in the same format they are found in the content project files. |
