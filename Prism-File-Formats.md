@@ -46,9 +46,10 @@ Each bin file descriptor starts with a `uint` value giving the number of files i
 | Name | Offset | Size | Description |
 |:----------------:|:------:|:----:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Item Name | 0 | a | The length-prefixed name of the content item, as it will be loaded from the application. |
-| Item Size | a | 4 | The size of the content item data in the bin file, as a `uint` in bytes. |
-| Item Offset | a + 4 | 4 | The offset of the content item data into the bin file, as a `uint` in bytes. Note that this is relative to the start of the item data in the bin file, not the start of the file itself. |
-| Item Loader Hash | a + 8 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
+| Real Item Size | a | 4 | The real size of the content item data (potentially compressed) in the bin file, as a `uint` in bytes. |
+| UC Item Size | a+4 | 4 | The size of the uncompressed item data, as a `uint` in bytes. |
+| Item Offset | a+8 | 4 | The offset of the content item data into the bin file, as a `uint` in bytes. Note that this is relative to the start of the item data in the bin file, not the start of the file itself. |
+| Item Loader Hash | a+12 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
 
 ## `.dci`
 
