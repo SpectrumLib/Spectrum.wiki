@@ -39,7 +39,6 @@ These are the core files of a set of built content items. They contain build and
 
 The build flags are:
 * Bit 1 - If the build is a release build.
-* Bit 2 - If the content files are compressed.
 
 Each bin file descriptor starts with a `uint` value giving the number of files in the bin file. After this is a list of item descriptors that is the same length as the number of files. Each item descriptor is formatted as such:
 
@@ -59,9 +58,10 @@ The content item output for debug builds. Contains the information needed to loa
 |:------------:|:------:|:-------------:|-------------------------------------------------------------------------------------------------------------|
 | Magic Number | 0 | 3 | The ASCII characters `DCI` to denote the filetype. |
 | Version | 3 | 1 | The file version, currently must be `1`. |
-| Loader Hash | 4 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
-| Data Length | 8 | 4 | A `uint` value of the size of the item binary data, in bytes. |
-| Data | 12 | `Data Length` | Raw binary data of the content item. |
+| Compressed | 4 | 1 | If the data in this file is compressed. |
+| Loader Hash | 5 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
+| Data Length | 9 | 4 | A `uint` value of the size of the item binary data, in bytes. |
+| Data | 13 | `Data Length` | Raw binary data of the content item. |
 
 ## `.cbin`
 
