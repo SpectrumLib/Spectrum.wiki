@@ -58,10 +58,10 @@ The content item output for debug builds. Contains the information needed to loa
 |:------------:|:------:|:-------------:|-------------------------------------------------------------------------------------------------------------|
 | Magic Number | 0 | 3 | The ASCII characters `DCI` to denote the filetype. |
 | Version | 3 | 1 | The file version, currently must be `1`. |
-| Compressed | 4 | 1 | If the data in this file is compressed. |
-| Loader Hash | 5 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
-| Data Length | 9 | 4 | A `uint` value of the size of the item binary data, in bytes. |
-| Data | 13 | `Data Length` | Raw binary data of the content item. |
+| Loader Hash | 4 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
+| Real Length | 8 | 4 | A `uint` value of the size of the item binary data, in bytes. |
+| UC Size | 12 | 4 | The `uint` size of the data when uncompressed, in bytes. |
+| Data | 16 | `Data Length` | Raw binary data of the content item. |
 
 ## `.cbin`
 
