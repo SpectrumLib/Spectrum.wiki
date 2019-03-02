@@ -9,7 +9,7 @@ In the context of audio files processed with Spectrum, both encodings share the 
 | Frame Count | 0 | 4 | The `u32` number of sample frames (a frame is the collection of samples across all channels for a single sample point). |
 | Sample Rate | 4 | 4 | The `u32` sample rate of the data, in Hz. |
 | Stereo Flag | 8 | 1 | A `u8` value representing if the data is stereo (1 = true, 0 = false). |
-| Lossy Flag | 9 | 1 | A `u8` value representing the encoding used on the data (1 = S3R, 2 = RLAD). |
+| Lossy Flag | 9 | 1 | A `u8` value representing the encoding used on the data (1 = S3R, 0 = RLAD). |
 
 This header is for Prism content files only. The encoding specifications only describe the audio data format, not any sort of header/metadata/frame format that goes along with the audio data.
 
