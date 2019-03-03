@@ -29,4 +29,5 @@ Prism uses six different content file types for building content and interacting
 * `.cbin` - These are the content files for release builds. Each file contains potentially hundreds of input content files packed together, and the `.cpak` file contains all of the information needed to find the bin file that a piece of content is packed into, and how to load it. This is the content file type that should be distributed with a release version of an application.
 
 ## Other Links
+* [[Audio Encodings]]
 * [[Prism File Formats]]
