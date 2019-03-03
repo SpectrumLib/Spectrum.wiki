@@ -18,6 +18,7 @@ This header is for Prism content files only. The encoding specifications only de
 ## FSR (Fractional Slope Residuals)
 
 Encoder: [FSRAudio.cs](https://github.com/SpectrumLib/Spectrum/blob/master/Prism.Pipeline/Builtin/Audio/FSRAudio.cs)
+
 Decoder: ***TODO***
 
 This format is a fixed length compression format, and will always reduce the size of the audio to 62.5% of its original size (it encodes 8 bytes of audio data into 5 bytes only). It provides a very fast way to achieve a not inconsequential compression ratio, both encoding and decoding at HDD-limited speeds.
