@@ -17,6 +17,9 @@ This header is for Prism content files only. The encoding specifications only de
 
 ## FSR (Fractional Slope Residuals)
 
+Encoder: [FSRAudio.cs](https://github.com/SpectrumLib/Spectrum/blob/master/Prism.Pipeline/Builtin/Audio/FSRAudio.cs)
+Decoder: ***TODO***
+
 This format is a fixed length compression format, and will always reduce the size of the audio to 62.5% of its original size (it encodes 8 bytes of audio data into 5 bytes only). It provides a very fast way to achieve a not inconsequential compression ratio, both encoding and decoding at HDD-limited speeds.
 
 The audio data is split up into "chunks" of 4 samples (or 8 interleaved samples, for stereo data). The first sample of a chunk is encoded in the full 16-bit signed integer format, and the remaining three samples are encoded in what I've come to call "fractional slope residuals". These are fixed-point normalized numbers that represent a certain fractional step of the difference between the full sample of the current chunk, and the full sample of the next chunk (the "slope"). These are encoded in 8-bits each, with the first bit as a sign bit, and the last 7 bits as an unsigned integer between 0 and 127, inclusive. The three samples are encoded as a certain number of these steps away from the middle value between the two border values used to calculate the slope.
