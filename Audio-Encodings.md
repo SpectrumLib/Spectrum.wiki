@@ -1,5 +1,7 @@
 This page provides short specifications for the two audio formats used by Prism and Spectrum for working with audio data. These are custom formats that are easily and efficiently written in pure managed code, and are designed to be fast at loading and processing, instead of strictly space efficient. This choice is due to speed being more important to most application/game developers, rather than distribution size.
 
+*Note: These encodings were thought up and developed pretty independently (mostly as a personal-interest project), and so they are not modeled after existing encodings. That being said, these encoding ideas don't feel particularly novel, so if they seem similar to other encodings, the similarities are purely coincidental. I don't claim to have invented these encoding systems, if they already exist elsewhere.*
+
 ### Shared Header
 
 In the context of audio files processed with Spectrum, both encodings share the same short header:
