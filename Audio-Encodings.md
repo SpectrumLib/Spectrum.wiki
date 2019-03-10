@@ -32,6 +32,8 @@ Each chunk header is 1 byte, with the 2 most significant bits giving the `size t
 
 All samples/deltas are tightly packed at their relative sizes (8, 12, or 16 bits) as signed 2s complement integers. Stereo data is interleaved.
 
+Testing was done with a variety of songs of difference genres, and human speech, and in most cases achieved a 20-30% reduction in file size (70-80% of the original size). It is possible to engineer audio data that will actually become larger with this algorithm, but all standard audio files should see smaller sizes.
+
 ## FSR (Fractional Slope Residuals)
 
 FSR is the old lossy algorithm used by Prism and Spectrum. It achieved a 40% reduction in file size, but produced noticeable artifacts for high-frequency noise. It is being reworked before being included again.
