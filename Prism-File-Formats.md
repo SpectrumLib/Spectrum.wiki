@@ -18,6 +18,8 @@ Used to cache build information to allow items to be skipped to speed up builds.
 | IName | 8 | a | A length-prefixed string giving the name of the item's `ContentImporter` type. |
 | PName | a+8 | b | A length-prefixed string giving the name of the item's `ContentProcessor` type. |
 | PArgs | a+b+8 | c | A length-prefixed string of the format `param1=value1;param2=value2;...` giving the arguments passed to the processor in the same format they are found in the content project files. |
+| Dep Count | a+b+c+8 | 4 | A `uint` value giving the number of external dependencies. |
+| Ext. Deps | a+b+c+12 | d | A list of `Dep Count` size of pairs of length-prefixed strings, giving the dependency name, and the ticks for the last write time. |
 
 ## `.cpak`
 
