@@ -39,8 +39,9 @@ These are the core files of a set of built content items. They contain build and
 
 \* These items only appear for release builds.
 
-The build flags are:
+The build flags are (LSB first):
 * Bit 1 - If the build is a release build.
+* Bit 2 - If the build used compression.
 
 Each bin file descriptor starts with a `uint` value giving the number of files in the bin file. After this is a list of item descriptors that is the same length as the number of files. Each item descriptor is formatted as such:
 
