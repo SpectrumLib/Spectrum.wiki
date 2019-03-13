@@ -2,7 +2,7 @@ In Spectrum, shaders are written using the GLSL language from OpenGL, which is t
 
 These files have the extension `.pss` (Prism Shader Set), and are written in a easy to understand text format, which is described in this document.
 
-Compute shaders are not yet implemented.
+Compute shaders are not yet implemented, but are planned.
 
 ## Structure Overview
 
@@ -26,7 +26,7 @@ modules {
 
 The format of each entry is: `[name] = file @ entry_point {macros...}`. 
 
-* `name`: Can be any set of ASCII alphanumeric characters, and any ASCII punctuation that isn't `[` or `]`. Whitespace is allowed in names. This name is how you will refer to the shader in the C# code.
+* `name`: Can be any set of ASCII alphanumeric characters, and any ASCII punctuation that isn't `[` or `]`. Whitespace is ***not*** allowed in names. This name is how you will refer to the shader in the C# code.
 * `file`: The relative path to the GLSL shader file to use as the module source. Its extension is important, as it defines the stage that the file is valid for. The extension must be one of:
   * `.vert` - Vertex shader stage.
   * `.tesc` - Tessellation control stage.
