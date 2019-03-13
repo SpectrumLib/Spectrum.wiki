@@ -18,13 +18,13 @@ The input shader files are given as a list of named modules, where a module is a
 
 ```
 modules {
-    [mod1] = "file1.vert" @ main
-    [mod2] = "file2.frag" @ main !MACRO_NAME !VALUE_MACRO=0
+    [mod1] = "file1.vert" @main
+    [mod2] = "file2.frag" @main !MACRO_NAME !VALUE_MACRO=0
     // Ect...
 }
 ```
 
-The format of each entry is: `[name] = "file" @ entry_point {macros...}`. 
+The format of each entry is: `[name] = "file" @entry_point {macros...}`. 
 
 * `name`: Can be any set of ASCII alphanumeric characters, and any ASCII punctuation that isn't `[` or `]`. Whitespace is allowed in names. This name is how you will refer to the shader in the C# code.
 * `file`: The relative path to the GLSL shader file to use as the module source. Its extension is important, as it defines the stage that the file is valid for. The extension must be one of:
