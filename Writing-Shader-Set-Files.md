@@ -52,6 +52,8 @@ shader [name] {
 
 Each shader is only required to have a vertex shader. Shader stages that are not used can be left out of the shader definition. Additionally, the order that the stages are given in does not matter.
 
-The shader `name` follows the same rules as the module names, and each stage references one of the named modules provided in the module list. The stages are given using the same 4 characters as the file extensions above.
+The shader `name` follows the same rules as the module names, and each stage references one of the named modules provided in the module list. The stages are given using the same 4 characters as the file extensions above. Each stage can only be specified once.
+
+In the future, we will support the use of specialization constants in each shader, which allow shader specialization at runtime instead of compile time.
 
 There can be multiple shaders in a single shader set file, as long as each one has a unique name.
