@@ -37,3 +37,21 @@ The format of each entry is: `[name] = file @ entry_point {macros...}`.
 * `macros` - Optional space-separated list of preprocessor macro definitions that can be used to specialize the shader.
 
 The format of a macro definition is `!name[=value]`. Each must start with an `!`, and cannot contain any spaces, as spaces are what separates the macros in the list. The name is required, and must follow the rules for GLSL preprocessor macro names (basically only alphanumeric and `_` allowed). The value is optional, and if there is a value, then it must be an integral or floating point numerical value.
+
+### Shader
+
+A shader is defined by assigning one of the named modules to each stage of the shader. Each shader is also given a name, which must be unique in the file. The format of a shader block is:
+
+```
+shader [name] {
+    vert = [mod1]
+    frag = [mod2]
+    // ...
+}
+```
+
+Each shader is only required to have a vertex shader. Shader stages that are not used can be left out of the shader definition. Additionally, the order that the stages are given in does not matter.
+
+The shader `name` follows the same rules as the module names, and each stage references one of the named modules provided in the module list. The stages are given using the same 4 characters as the file extensions above.
+
+There can be multiple shaders in a single shader set file, as long as each one has a unique name.
