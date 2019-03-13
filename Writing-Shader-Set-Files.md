@@ -36,4 +36,4 @@ The format of each entry is: `[name] = file @ entry_point {macros...}`.
 * `entry_point` - The name of the function to use as the entry point for the shader stage.
 * `macros` - Optional space-separated list of preprocessor macro definitions that can be used to specialize the shader.
 
-The format of a macro definition is `!name[=value]`. Each must start with an `!`, and cannot contain any spaces, as spaces are what separates the macros in the list. The name is required, and the value is optional. If there is a value, then it must be an integral or floating point numerical value.
+The format of a macro definition is `!name[=value]`. Each must start with an `!`, and cannot contain any spaces, as spaces are what separates the macros in the list. The name is required, and must follow the rules for GLSL preprocessor macro names (basically only alphanumeric and `_` allowed). The value is optional, and if there is a value, then it must be an integral or floating point numerical value.
