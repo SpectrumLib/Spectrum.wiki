@@ -2,9 +2,38 @@ In Spectrum, shaders are written using the GLSL language from OpenGL, which is t
 
 These files have the extension `.pss` (Prism Shader Set), and are written in a easy to understand text format, which is described in this document.
 
+Compute shaders are not yet implemented.
+
 ## Structure Overview
 
 The general structure of a shader set file is a list of modules, and then one or more shaders that use modules from the list. The modules list gives the input shader files, their entry point functions, and any preprocessor macro specializations. Each shader is given a name, and a link to a module to use for each of the shader stages. 
 
 Additionally, single-line comments are allowed using the familiar `//` syntax. Multi-line comments are not supported.
 
+Newlines are important in shader set files, as each line is interpreted as a single statement. There is no special character (like `;`) that can be used to signify the end of a statement. Block start delimiters (`{`) must be on the same line as their block descriptor (`modules` or `shader [name]`), and block end delimiters (`}`) must be on their own line.
+
+### Modules
+
+The input shader files are given as a list of named modules, where a module is a combination of a GLSL file on the disk and the name of the function to use as the entry point. The modules list must be the first thing to come in the shader set file, before any of the shaders. It has the format:
+
+```
+modules {
+    [mod1] = file1.vert @ main
+    [mod2] = file2.frag @ main !MACRO_NAME !VALUE_MACRO=0
+    // Ect...
+}
+```
+
+The format of each entry is: `[name] = file @ entry_point {macros...}`. 
+
+* `name`: Can be any set of ASCII alphanumeric characters, and any ASCII punctuation that isn't `[` or `]`. Whitespace is allowed in names. This name is how you will refer to the shader in the C# code.
+* `file`: The relative path to the GLSL shader file to use as the module source. Its extension is important, as it defines the stage that the file is valid for. The extension must be one of:
+  * `.vert` - Vertex shader stage.
+  * `.tesc` - Tessellation control stage.
+  * `.tese` - Tessellation evaluation stage.
+  * `.geom` - Geometry shader stage.
+  * `.frag` - Fragment shader stage.
+* `entry_point` - The name of the function to use as the entry point for the shader stage.
+* `macros` - Optional space-separated list of preprocessor macro definitions that can be used to specialize the shader.
+
+The format of a macro definition is `!name[=value]`. Each must start with an `!`, and cannot contain any spaces, as spaces are what separates the macros in the list. The name is required, and the value is optional. If there is a value, then it must be an integral or floating point numerical value.
