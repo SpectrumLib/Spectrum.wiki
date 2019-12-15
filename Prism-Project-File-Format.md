@@ -12,7 +12,9 @@ There are two different types of blocks: the `project` block, and the `item` blo
 
 The project block describes high level information about the project. It must be the first block to appear in the file (and indeed the first non-empty line), and it can only appear once. Its header is `project {`.
 
-The item block has a single argument, which is the path of the file. There must be one item block for each item in the project, and each item block can only describe a single item. Its header is `item (<path>) {`.
+The item block has a single argument, which is the path of the file. There must be one item block for each item in the project, and each item block can only describe a single item. Its header is `item (<path>) {`. 
+
+Items can also be specified with an empty block, all on the same line, to indicate a file that is simply copied to the output without extra processing. This looks like `item (<path>) { }`.
 
 ## Key/Value Pairs
 
@@ -36,7 +38,20 @@ The special keys for each of the blocks are as follows:
 
 **Project**
 
-|Key|Use|Description|
-|:-:|:-:|:----------|
-|`!rp`|Root Path|The path to the root directory to find the content files in.|
-|`!rp`|Root Path|The path to the root directory to find the content files in.|
+|Key|Use|Type|Description|
+|:-:|:-:|:--:|:----------|
+|`!rp`|Root Path|str|The path to the root directory to find the content files in.|
+|`!cp`|Cache Path|str|The path to place the build cache files.|
+|`!op`|Output Path|str|The path for the final output files from the build pipeline.|
+|`!c`|Compress|bool|If the output files should be compressed in release mode builds.|
+|`!sz`|Bin Size|u32|The maximum size for release mode build bin files.|
+|`!ic`|Include Comments|bool|If item file comments should be included in build outputs.|
+
+**Item**
+
+|Key|Use|Type|Description|
+|:-:|:-:|:--:|:----------|
+|`!i`|Importer|str|The name of the importer to use for the item.|
+|`!p`|Processor|str|The name of the processor to use for the item.|
+|`!l`|Link Path|str|If the item should act as a soft link to a file elsewhere, this gives the path to the real item.|
+|`!ic`|Include Comments|bool|Override for the project `!ic` flag, specific to comments for the item.|
