@@ -35,7 +35,7 @@ This is the core file for content packs. It contains runtime information about t
 #### Build Flags
 
 Starting at the least significant bit:
-* Bit 1 - If the content pack is packed into cbin files.
+* Bit 1 - If the content pack is a release build (and is packed into cbin files).
 
 #### Item Entry
 
@@ -48,7 +48,7 @@ The format of each item entry is given here:
 | Data Size | `u64` | b | 8 | The uncompressed size of the content item data, in bytes. |
 | Bin Size | `u64` | b+8 | 8 | The compressed size of the content item data, in bytes. |
 | Offset | `u64` | b+16 | 8 | The offset into the cbin file of the content item data, in bytes. |
-| Bin Index | `u32` | b+24 | 4 | The index of the bin file the item is in (or 0 for unpacked projects). |
+| Bin Index | `u32` | b+24 | 4 | The index of the bin file the item is in (or 0 for debug builds). |
 
 ## `.dci` (OUTDATED)
 
