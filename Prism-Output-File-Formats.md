@@ -16,9 +16,8 @@ Binary cache of build information to allow items to be skipped to speed up build
 | Version | `u8` | 3 | 1 | The file version, currently must be `1`. |
 | Build Time | `i64` | 4 | 8 | A binary serialization of the `DateTime` that the file was built at. |
 | Type Name | `str` | 12 | *n* | The content type of the item at last build. |
-| Size | `u64` | a | 8 | The size of the binary data generated at last build, in bytes. |
-| Param Count | `u32` | a+8 | 4 | The number of item parameters. |
-| Params | `map<str, str>` | a+12 | *n* | A list of key/value string pairs that represent the parameters. |
+| Param Count | `u32` | a | 4 | The number of item parameters. |
+| Params | `map<str, str>` | a+4 | *n* | A list of key/value string pairs that represent the parameters. |
 
 # DATA BELOW THIS IS OUTDATED
 
