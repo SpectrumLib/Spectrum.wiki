@@ -2,24 +2,25 @@ This page is an overview of the binary file formats used by Prism and Spectrum f
 
 ***Current Prism File Version: 1***
 
-## `.pcf`
+## `.bin`
 
-The intermediate file produced by a `ContentWriter` type. This file does not have any internal format, it is a pure binary dump of the produced data. It is potentially compressed with LZ4. This file is used purely within Prism - Spectrum never interacts with these files.
+The intermediate file produced by a `ContentProcessor` type. These files contain raw dumps of the binary data written during content processing. It acts as a staging location for the content data, before it is copied into the final output content packs.
 
-## `.bcache`
+## `.cache`
 
-Used to cache build information to allow items to be skipped to speed up builds. These are basically serializations of the `BuildEvent` type in the pipeline library. This file is used purely within Prism - Spectrum never interacts with these files.
+Binary cache of build information to allow items to be skipped to speed up builds. They are used internally by Prism - Spectrum applications never see them, and they should not be hand-edited.
 
-| Name | Offset | Size | Description |
-|:------------:|:------:|:----:|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Magic Number | 0 | 3 | The ASCII characters `PBC` to denote the file type. |
-| Version | 3 | 1 | The file version, currently must be `1`. |
-| UC Size | 4 | 4 | A `uint` of the size of the uncompressed binary data, in bytes. |
-| IName | 8 | a | A length-prefixed string giving the name of the item's `ContentImporter` type. |
-| PName | a+8 | b | A length-prefixed string giving the name of the item's `ContentProcessor` type. |
-| PArgs | a+b+8 | c | A length-prefixed string of the format `param1=value1;param2=value2;...` giving the arguments passed to the processor in the same format they are found in the content project files. |
-| Dep Count | a+b+c+8 | 4 | A `uint` value giving the number of external dependencies. |
-| Ext. Deps | a+b+c+12 | d | A list of `Dep Count` size of pairs of length-prefixed strings, giving the dependency name, and the ticks for the last write time. |
+| Name | Type | Offset | Size | Description |
+|:----:|:----:|:------:|:----:|-------------|
+| Header | `u8[3]` | 0 | 3 | The ASCII characters `PBC` to denote the file type. |
+| Version | `u8` | 3 | 1 | The file version, currently must be `1`. |
+| Build Time | `i64` | 4 | 8 | A binary serialization of the `DateTime` that the file was built at. |
+| Type Name | `str` | 12 | *n* | The content type of the item at last build. |
+| Size | `u64` | a | 8 | The size of the binary data generated at last build, in bytes. |
+| Param Count | `u32` | a+8 | 4 | The number of item parameters. |
+| Params | `map<str, str>` | a+12 | *n* | A list of key/value string pairs that represent the parameters. |
+
+# DATA BELOW THIS IS OUTDATED
 
 ## `.cpak`
 
