@@ -19,41 +19,36 @@ Binary cache of build information to allow items to be skipped to speed up build
 | Param Count | `u32` | a | 4 | The number of item parameters. |
 | Params | `map<str, str>` | a+4 | *n* | A list of key/value string pairs that represent the parameters. |
 
-# DATA BELOW THIS IS OUTDATED
-
 ## `.cpak`
 
-These are the core files of a set of built content items. They contain build and validation information, and for release builds contain the information needed to locate and build content items.
+This is the core file for content packs. It contains runtime information about the content project, as well as records for all of the content items that are contained in the content pack.
 
-| Name | Offset | Size | Description |
-|:-------------------:|:------:|:----:|-----------------------------------------------------------------------------------------------------------------------------|
-| Magic Number | 0 | 4 | The ASCII characters `CPAK` to denote the file type. |
-| Version | 4 | 1 | The file version, currently must be `1`. |
-| Build Flags | 5 | 1 | A bitmask of boolean values describing build information. See below for the format of this mask. |
-| Pack Size | 6 | 4 | A `uint` value giving the size limit of the bin files, in bytes. |
-| Timestamp | 10 | 4 | A `uint` hash value of the timestamp that the build occurred. Used to validate bin files. |
-| Loader Count | 14 | 4 | A `uint` value giving the number of `ContentLoader` types used by the content items in this build. |
-| Loader Map | 18 | a | A list of `Loader Count` number of pairs of length-prefixed strings and `uint` values mapping loader names to their hashes. |
-| Bin File Count* | a + 18 | 4 | A `uint` value giving the number of bin files in this build. |
-| Bin File Descriptors* | a + 22 | - | A list of `Bin File Count` number of bin file descriptors, whose layout is below. |
+| Name | Type | Offset | Size | Description |
+|:----:|:----:|:------:|:----:|-------------|
+| Header | `u8[4]` | 0 | 4 | The ASCII text `CPAK` to give the file type. |
+| Version | `u8` | 4 | 1 | The file version (currently must be 1). |
+| Build Flags | `u8` | 5 | 1 | A bitset of build flags (see below). |
+| Timestamp | `i64` | 6 | 8 | Binary serialization of `DateTime` giving the timestamp of the content project build. |
+| Item Count | `u32` | 14 | 4 | Number of content items that are part of the content pack. |
+| Item Entries | *(below)* | 18 | *n* | A list of entries for each content item. See the format of these below. |
 
-\* These items only appear for release builds.
+#### Build Flags
 
-The build flags are (LSB first):
-* Bit 1 - If the build is a release build.
-* Bit 2 - If the build used compression.
+No build flags are currently included.
 
-Each bin file descriptor starts with a `uint` value giving the number of files in the bin file. After this is a list of item descriptors that is the same length as the number of files. Each item descriptor is formatted as such:
+#### Item Entry
 
-| Name | Offset | Size | Description |
-|:----------------:|:------:|:----:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Item Name | 0 | a | The length-prefixed name of the content item, as it will be loaded from the application. |
-| Real Item Size | a | 4 | The real size of the content item data (potentially compressed) in the bin file, as a `uint` in bytes. |
-| UC Item Size | a+4 | 4 | The size of the uncompressed item data, as a `uint` in bytes. |
-| Item Offset | a+8 | 4 | The offset of the content item data into the bin file, as a `uint` in bytes. Note that this is relative to the start of the item data in the bin file, not the start of the file itself. |
-| Item Loader Hash | a+12 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
+The format of each item entry is given here:
 
-## `.dci`
+| Name | Type | Offset | Size | Description |
+|:----:|:----:|:------:|:----:|-------------|
+| Name | `str` | 0 | *n* | The name of the content item (e.g. `<name>.<of>.<content>.<item>`). |
+| Type | `str` | a | *n* | The content type (used to select runtime loader). |
+| Data Size | `u64` | b | 8 | The uncompressed size of the content item data, in bytes. |
+| Bin Size | `u64` | b+8 | 8 | The compressed size of the content item data, in bytes. |
+| Offset | `u64` | b+16 | 8 | The offset into the cbin file of the content item data, in bytes. |
+
+## `.dci` (OUTDATED)
 
 The content item output for debug builds. Contains the information needed to load it, and the content binary data itself. Contains the data of a single content item.
 
