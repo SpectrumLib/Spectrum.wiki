@@ -50,27 +50,6 @@ The format of each item entry is given here:
 | Offset | `u64` | b+16 | 8 | The offset into the cbin file of the content item data, in bytes. |
 | Bin Index | `u32` | b+24 | 4 | The index of the bin file the item is in (or 0 for debug builds). |
 
-## `.dci` (OUTDATED)
-
-The content item output for debug builds. Contains the information needed to load it, and the content binary data itself. Contains the data of a single content item.
-
-| Name | Offset | Size | Description |
-|:------------:|:------:|:-------------:|-------------------------------------------------------------------------------------------------------------|
-| Magic Number | 0 | 3 | The ASCII characters `DCI` to denote the filetype. |
-| Version | 3 | 1 | The file version, currently must be `1`. |
-| Loader Hash | 4 | 4 | The hash of the loader type to use on this item. It is matched up to a hash in the `.cpak` loader hash map. |
-| Real Length | 8 | 4 | A `uint` value of the size of the item binary data, in bytes. |
-| UC Size | 12 | 4 | The `uint` size of the data when uncompressed, in bytes. |
-| Data | 16 | `Data Length` | Raw binary data of the content item. |
-
 ## `.cbin`
 
-The content item output for release builds. Contains the raw data of multiple content items, but relies on the `.cpak` file to store all of the information about how to access and load the data within the bin file.
-
-| Name | Offset | Size | Description |
-|:------------:|:------:|:----:|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Magic Number | 0 | 4 | The ASCII characters `CBIN` to denote the filetype. |
-| Version | 4 | 1 | The file version, currently must be `1`. |
-| Item Count | 5 | 4 | A `uint` value giving the number of items in this bin file (used for validation). |
-| Timestamp | 9 | 4 | A `uint` timestamp that matches the `.cpak` file the bin file was built with (used for validation). |
-| Binary Data | 13 | - | The tightly packed binary data of multiple content items. The `.cpak` file gives the information needed to seek into this raw binary data for each content item. |
+These files contain the binary data of the processed content items. They have no internal structure - the corresponding `.cpak` file describes how to parse them. For debug builds, each content item will be in its own file, for release builds, they will be packed together.
