@@ -36,6 +36,7 @@ This is the core file for content packs. It contains runtime information about t
 
 Starting at the least significant bit:
 * Bit 1 - If the content pack is a release build (and is packed into cbin files).
+* Bit 2 - If the build had compression enabled (`0` = false, `1` = true)
 
 #### Item Entry
 
